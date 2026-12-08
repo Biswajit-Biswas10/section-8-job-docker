@@ -7,10 +7,14 @@ on:
 env:
   CACHE_KEY: node-deps
   MONGODB_DB_NAME: gha-demo
+
+# All test job will run inside docker container with node:26 image.
 jobs:
   test:
     environment: testing
     runs-on: ubuntu-latest
+    container: 
+      image: node:26
     env:
       MONGODB_CONNECTION_PROTOCOL: mongodb+srv
       MONGODB_CLUSTER_ADDRESS: cluster0.ezzpva1.mongodb.net
